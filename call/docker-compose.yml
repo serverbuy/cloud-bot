@@ -1,0 +1,14 @@
+services:
+  asterisk:
+    build: ./asterisk
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "10000-10100:10000-10100/udp"   # Ton (RTP)
+
+  bot:
+    build: ./bot
+    restart: unless-stopped
+    env_file: .env
+    depends_on:
+      - asterisk
